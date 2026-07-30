@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pakkirappa's CGL Hub - English Quiz 9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0b1c3a;
+    --navy-mid:#132a52;
+    --navy-line:#24406f;
+    --gold:#d9a441;
+    --gold-soft:#f1d38a;
+    --red:#c0392b;
+    --cream:#f7f3ea;
+    --cream-2:#fffdf8;
+    --ink:#182234;
+    --ink-soft:#4b5468;
+    --green:#1f8a55;
+    --purple:#7e57c2;
+    --grey:#9aa2b1;
+    --shadow: 0 18px 40px -18px rgba(11,28,58,.45);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #16305c 0%, transparent 60%),
+      radial-gradient(1000px 500px at 110% 0%, #1a3563 0%, transparent 55%),
+      var(--navy-deep);
+    min-height:100vh;
+    color:var(--ink);
+  }
+  h1,h2,h3,.display{ font-family:'Fraunces', Georgia, serif; letter-spacing:-.01em; }
+  a{color:inherit;}
+  .hidden{display:none !important;}
+  button{font-family:inherit;}
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:24px 18px 60px; }
+  .wrap.narrow{ max-width:920px; }
+
+  /* ---------- BRAND ---------- */
+  .brandbar{
+    display:flex; align-items:center; gap:16px; justify-content:center;
+    text-align:center; flex-direction:column; padding:14px 0 22px;
+  }
+  .logo-ring{
+    width:84px;height:84px;border-radius:50%; overflow:hidden;
+    border:3px solid var(--gold);
+    box-shadow:0 0 0 6px rgba(217,164,65,.15), var(--shadow);
+    flex-shrink:0; background:#fff;
+  }
+  .logo-ring img{width:100%;height:100%;object-fit:cover;display:block;}
+  .brand-text h1{ color:#fff; font-size:clamp(22px,4vw,30px); margin:6px 0 2px; font-weight:700; }
+  .brand-text .eyebrow{ text-transform:uppercase; letter-spacing:.22em; font-size:11px; color:var(--gold-soft); font-weight:700; }
+  .brand-text .subtitle{ color:var(--gold); font-family:'Fraunces', serif; font-style:italic; font-size:17px; font-weight:500; margin-top:2px; }
+
+  .card{ background:var(--cream-2); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid #e9e1cd; }
+
+  /* ---------- LOGIN ---------- */
+  .ticket{ max-width:500px; margin:0 auto; overflow:hidden; }
+  .ticket-head{
+    background:linear-gradient(120deg,var(--navy-deep),var(--navy-mid)); color:#fff;
+    padding:20px 24px; display:flex; justify-content:space-between; align-items:center;
+    border-bottom:4px solid var(--gold);
+  }
+  .ticket-head .t-eyebrow{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-soft); font-weight:700; }
+  .ticket-head h2{margin:4px 0 0;font-size:19px;}
+  .ticket-badge{
+    font-family:'Fraunces',serif; background:var(--gold); color:var(--navy-deep); font-weight:700;
+    font-size:12px; padding:6px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .ticket-body{padding:26px 26px 28px;}
+  .ticket-body p.lede{ color:var(--ink-soft); margin:0 0 20px; font-size:14px; line-height:1.55; }
+  .field-label{ font-size:11px; text-transform:uppercase; letter-spacing:.14em; font-weight:700; color:var(--navy-mid); margin-bottom:8px; display:block; }
+  .name-input{
+    width:100%; padding:13px 15px; font-size:16px; border:2px solid #dcd3ba; border-radius:10px;
+    font-family:'Work Sans',sans-serif; background:#fff; color:var(--ink); transition:border-color .15s;
+  }
+  .name-input:focus{outline:none;border-color:var(--gold);}
+  .field-hint{ font-size:12.5px; color:#a6432f; min-height:18px; margin-top:6px; font-weight:600; }
+
+  .btn{
+    appearance:none;border:none;cursor:pointer; font-family:'Work Sans',sans-serif; font-weight:700;
+    border-radius:10px; padding:12px 20px; font-size:14.5px; display:inline-flex; align-items:center;
+    justify-content:center; gap:8px; transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:linear-gradient(120deg,var(--gold),#c9902f); color:var(--navy-deep);
+    box-shadow:0 10px 22px -10px rgba(201,144,47,.7);
+  }
+  .btn-primary.wide{width:100%;margin-top:16px;}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;}
+  .btn-primary:not(:disabled):hover{transform:translateY(-1px);}
+  .btn-ghost{ background:transparent; border:2px solid var(--navy-line); color:var(--navy-deep); }
+  .btn-ghost:hover{background:var(--navy-deep);color:#fff;}
+  .btn-outline-gold{ background:transparent; border:2px solid var(--gold); color:#8a611f; }
+  .btn-danger{ background:#fbeceb; color:var(--red); border:2px solid #f0c6c1; }
+  .btn-sm{padding:8px 14px;font-size:13px;}
+
+  /* ---------- DASHBOARD ---------- */
+  .welcome-banner{ color:#fff; text-align:center; margin-bottom:24px; }
+  .welcome-banner .hi{ font-size:12px;text-transform:uppercase;letter-spacing:.2em; color:var(--gold-soft);font-weight:700; }
+  .welcome-banner h2{ margin:6px 0 0;font-size:clamp(20px,4vw,28px); }
+  .set-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-top:6px; }
+  .set-card{ background:var(--cream-2); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 20px; text-align:left; position:relative; overflow:hidden; border:1px solid #e9e1cd; }
+  .set-card::before{ content:""; position:absolute;top:0;left:0;height:6px;width:100%; background:linear-gradient(90deg,var(--navy-deep),var(--gold)); }
+  .set-num{ font-family:'Fraunces',serif; font-size:32px;font-weight:700;color:var(--navy-deep); line-height:1; }
+  .set-card .set-title{ font-weight:700;margin:4px 0 2px;font-size:15px;color:var(--ink); }
+  .set-card .set-meta{ font-size:12.5px;color:var(--ink-soft);margin-bottom:14px; }
+  .set-status{ display:inline-block; font-size:11px;font-weight:700; padding:4px 10px;border-radius:999px; margin-bottom:14px; }
+  .set-status.not-started{background:#eee6cf;color:#8a611f;}
+  .set-status.done{background:#dff2e6;color:var(--green);}
+  .set-card .btn{width:100%;}
+  .admin-link{
+    display:block;text-align:center;margin-top:34px;color:rgba(255,255,255,.5);
+    font-size:12.5px;cursor:pointer;text-decoration:underline;
+  }
+  .admin-link:hover{color:var(--gold-soft);}
+
+  /* ---------- QUIZ (TESTBOOK STYLE) ---------- */
+  .quiz-topbar{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    color:#fff;margin-bottom:16px;
+  }
+  .quiz-topbar h2{margin:0;font-size:19px;}
+  .quiz-topbar .cand-name{font-size:12.5px;color:var(--gold-soft);}
+  .quiz-layout{
+    display:grid; grid-template-columns:1fr 300px; gap:18px; align-items:start;
+  }
+  @media (max-width:880px){
+    .quiz-layout{grid-template-columns:1fr;}
+  }
+
+  .q-panel{ background:var(--cream-2); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; border:1px solid #e9e1cd; }
+  .q-meta-row{ display:flex; justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px; }
+  .q-count-badge{
+    font-family:'Fraunces',serif; font-weight:700; color:var(--navy-deep); font-size:14px;
+    background:var(--gold-soft); padding:6px 14px; border-radius:999px;
+  }
+  .q-examtag{
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:#8a611f;
+    background:#f6ecd2; padding:5px 10px; border-radius:6px; font-weight:700; text-align:right;
+  }
+  .q-text{ font-size:17px; line-height:1.55; font-weight:600; color:var(--ink); margin:14px 0 20px; }
+  .options{ display:flex;flex-direction:column;gap:10px; margin-bottom:6px; }
+  .option{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #e4dcc4;
+    border-radius:10px;cursor:pointer;background:#fffefb;transition:border-color .12s, background .12s;
+  }
+  .option:hover{border-color:var(--gold);}
+  .option.selected{border-color:var(--navy-deep);background:#eef2fa;}
+  .option .bubble{
+    flex-shrink:0;width:28px;height:28px;border-radius:50%;border:2px solid #c9bf9e;
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--ink-soft);background:#fff;
+  }
+  .option.selected .bubble{background:var(--navy-deep);border-color:var(--navy-deep);color:#fff;}
+  .option .opt-text{font-size:14.5px;line-height:1.4;color:var(--ink);}
+  .option.correct-answer{border-color:var(--green);background:#eaf7ef;}
+  .option.correct-answer .bubble{background:var(--green);border-color:var(--green);color:#fff;}
+  .option.wrong-answer{border-color:var(--red);background:#fbeceb;}
+  .option.wrong-answer .bubble{background:var(--red);border-color:var(--red);color:#fff;}
+  .option.disabled{cursor:default;}
+
+  .explain-box{ margin-top:16px;padding-top:16px;border-top:1px dashed #ded4b6; }
+  .explain-title{ font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--navy-deep);margin-bottom:8px; }
+  .explain-line{ font-size:13.5px;line-height:1.55;color:var(--ink-soft);margin-bottom:5px;padding-left:16px;position:relative; }
+  .explain-line b{color:var(--ink);}
+  .explain-line::before{content:"–";position:absolute;left:0;color:var(--gold);}
+
+  .q-nav-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px;
+    padding-top:16px;border-top:1px solid #ede5cd;
+  }
+  .q-nav-left, .q-nav-right{display:flex;gap:8px;flex-wrap:wrap;}
+
+  /* ---------- PALETTE ---------- */
+  .palette-card{ background:var(--cream-2); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; border:1px solid #e9e1cd; }
+  .palette-cand{ font-size:13px;font-weight:700;color:var(--navy-deep);margin-bottom:2px; }
+  .palette-setname{ font-size:12px;color:var(--ink-soft);margin-bottom:14px; }
+  .palette-legend{ display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:11.5px;color:var(--ink-soft); }
+  .legend-item{display:flex;align-items:center;gap:8px;}
+  .legend-dot{width:14px;height:14px;border-radius:4px;flex-shrink:0;}
+  .palette-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;
+    max-height:280px;overflow-y:auto;padding-right:2px;
+  }
+  .palette-btn{
+    width:100%;aspect-ratio:1;border-radius:8px;border:none;cursor:pointer;font-weight:700;font-size:12.5px;
+    display:flex;align-items:center;justify-content:center;color:#fff;background:var(--grey);position:relative;
+  }
+  .palette-btn.current{outline:3px solid var(--navy-deep);outline-offset:1px;}
+  .palette-btn.not-answered{background:var(--red);}
+  .palette-btn.answered{background:var(--green);}
+  .palette-btn.marked{background:var(--purple);}
+  .palette-btn.answered-marked{background:var(--purple);}
+  .palette-btn.answered-marked::after{
+    content:"";position:absolute;bottom:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--green);border:1px solid #fff;
+  }
+  .palette-btn.correct{background:var(--green);}
+  .palette-btn.incorrect{background:var(--red);}
+  .palette-btn.skipped{background:var(--grey);}
+  .submit-test-btn{width:100%;}
+
+  /* mobile palette toggle */
+  .palette-toggle{ display:none; }
+  @media (max-width:880px){
+    .palette-toggle{
+      display:flex;width:100%;justify-content:space-between;align-items:center;
+      background:var(--cream-2);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow);
+      border:1px solid #e9e1cd;cursor:pointer;margin-bottom:12px;font-weight:700;color:var(--navy-deep);font-size:13.5px;
+    }
+    .palette-card{display:none;}
+    .palette-card.open{display:block;}
+  }
+
+  /* ---------- RESULT ---------- */
+  .score-card{ text-align:center; padding:28px 24px; margin-bottom:20px; }
+  .score-card .score-eyebrow{ font-size:11px;text-transform:uppercase;letter-spacing:.2em; color:#8a611f;font-weight:700; }
+  .score-big{ font-family:'Fraunces',serif; font-size:52px;font-weight:700;color:var(--navy-deep); margin:8px 0 0;line-height:1; }
+  .score-big span{font-size:24px;color:var(--ink-soft);font-weight:500;}
+  .score-sub{color:var(--ink-soft);font-size:13.5px;margin-top:8px;}
+  .score-actions{ display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap; }
+  .stat-row{ display:flex;justify-content:center;gap:22px;margin-top:16px;flex-wrap:wrap; }
+  .stat{text-align:center;}
+  .stat .n{font-family:'Fraunces',serif;font-size:20px;font-weight:700;}
+  .stat.correct .n{color:var(--green);}
+  .stat.wrong .n{color:var(--red);}
+  .stat.skip .n{color:var(--grey);}
+  .stat.marked .n{color:var(--purple);}
+  .stat .lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+
+  /* ---------- ADMIN ---------- */
+  .admin-modal-backdrop{
+    position:fixed;inset:0;background:rgba(11,28,58,.7);display:flex;align-items:center;justify-content:center;
+    padding:20px;z-index:50;
+  }
+  .admin-modal{ background:var(--cream-2); border-radius:var(--radius); box-shadow:var(--shadow); padding:28px; max-width:380px;width:100%; }
+  .admin-modal h3{margin:0 0 6px;font-size:18px;color:var(--navy-deep);}
+  .admin-modal p{font-size:13px;color:var(--ink-soft);margin:0 0 16px;}
+  .admin-table-wrap{overflow-x:auto;}
+  table.admin-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:10px;overflow:hidden;}
+  table.admin-table th{ background:var(--navy-deep);color:#fff;text-align:left;padding:10px 12px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em; }
+  table.admin-table td{padding:10px 12px;border-bottom:1px solid #eee2c8;}
+  table.admin-table tr:nth-child(even){background:#fbf7ea;}
+  .admin-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;}
+  .admin-empty{color:var(--ink-soft);font-size:14px;padding:24px;text-align:center;}
+
+  footer.site-footer{ text-align:center;color:rgba(255,255,255,.55);font-size:12.5px; margin-top:36px; }
+
+  @media (max-width:520px){
+    .wrap{padding:16px 10px 60px;}
+    .ticket-body{padding:22px 16px 26px;}
+    .ticket-head{padding:16px;}
+    .q-panel{padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="main-wrap">
+
+  <div class="brandbar">
+    <div class="logo-ring"><img src="data:image/jpeg;base64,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" alt="Pakkirappa's CGL Hub logo"></div>
+    <div class="brand-text">
+      <div class="eyebrow">Pakkirappa's CGL Hub</div>
+      <h1>English Quiz 9</h1>
+      <div class="subtitle">Vocabulary</div>
+    </div>
+  </div>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <section id="login-screen">
+    <div class="card ticket">
+      <div class="ticket-head">
+        <div>
+          <div class="t-eyebrow">Admit Card</div>
+          <h2>Vocabulary Test Series</h2>
+        </div>
+        <div class="ticket-badge">100 Qs · 4 Sets</div>
+      </div>
+      <div class="ticket-body">
+        <p class="lede">Enter your name to generate your hall ticket and unlock 4 practice sets of 25 questions each, covering root words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-) and a large bank of idioms &amp; phrases — presented in a Testbook-style, one-question-at-a-time interface with a question palette.</p>
+        <label class="field-label" for="name-input">Candidate Name</label>
+        <input type="text" id="name-input" class="name-input" placeholder="e.g. Ramesh Kumar" autocomplete="off">
+        <div class="field-hint" id="name-hint">&nbsp;</div>
+        <button class="btn btn-primary wide" id="start-btn" disabled>Start Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD SCREEN ============ -->
+  <section id="dashboard-screen" class="hidden">
+    <div class="welcome-banner">
+      <div class="hi">Hall Ticket Verified</div>
+      <h2 id="welcome-text">Welcome, Candidate</h2>
+    </div>
+    <div class="set-grid" id="set-grid"></div>
+    <div class="admin-link" id="admin-link">Owner / Admin Login</div>
+  </section>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <section id="quiz-screen" class="hidden">
+    <div class="quiz-topbar">
+      <div>
+        <h2 id="quiz-title">Set 1</h2>
+        <div class="cand-name" id="quiz-cand-name">Candidate: —</div>
+      </div>
+      <button class="btn btn-outline-gold btn-sm" id="submit-test-btn-top">Submit Test</button>
+    </div>
+
+    <div class="palette-toggle" id="palette-toggle">
+      <span>Question Palette</span>
+      <span id="palette-toggle-icon">▾</span>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="q-panel">
+        <div class="q-meta-row">
+          <div class="q-count-badge" id="q-count-badge">Question 1 of 25</div>
+          <div class="q-examtag" id="q-examtag">SSC CGL</div>
+        </div>
+        <div class="q-text" id="q-text">Question text</div>
+        <div class="options" id="options-container"></div>
+        <div class="explain-box hidden" id="explain-box"></div>
+        <div class="q-nav-row">
+          <div class="q-nav-left">
+            <button class="btn btn-ghost btn-sm" id="prev-btn">&larr; Previous</button>
+          </div>
+          <div class="q-nav-right">
+            <button class="btn btn-danger btn-sm" id="clear-btn">Clear Response</button>
+            <button class="btn btn-outline-gold btn-sm" id="mark-btn">Mark for Review &amp; Next</button>
+            <button class="btn btn-primary btn-sm" id="save-next-btn">Save &amp; Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-card" id="palette-card">
+        <div class="palette-cand" id="palette-cand">Candidate</div>
+        <div class="palette-setname" id="palette-setname">Set 1 · 25 Questions</div>
+        <div class="palette-legend" id="palette-legend"></div>
+        <div class="palette-grid" id="palette-grid"></div>
+        <button class="btn btn-primary submit-test-btn" id="submit-test-btn-side">Submit Test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <section id="result-screen" class="hidden">
+    <div class="quiz-topbar">
+      <div>
+        <h2 id="result-title">Set 1 — Result</h2>
+        <div class="cand-name" id="result-cand-name">Candidate: —</div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="result-to-dash-btn">Back to Dashboard</button>
+    </div>
+
+    <div class="card score-card" id="score-card"></div>
+
+    <div class="palette-toggle" id="review-palette-toggle">
+      <span>Question Palette (Review)</span>
+      <span id="review-palette-toggle-icon">▾</span>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="q-panel">
+        <div class="q-meta-row">
+          <div class="q-count-badge" id="r-count-badge">Question 1 of 25</div>
+          <div class="q-examtag" id="r-examtag">SSC CGL</div>
+        </div>
+        <div class="q-text" id="r-text">Question text</div>
+        <div class="options" id="r-options-container"></div>
+        <div class="explain-box" id="r-explain-box"></div>
+        <div class="q-nav-row">
+          <div class="q-nav-left">
+            <button class="btn btn-ghost btn-sm" id="r-prev-btn">&larr; Previous</button>
+          </div>
+          <div class="q-nav-right">
+            <button class="btn btn-primary btn-sm" id="r-next-btn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-card" id="review-palette-card">
+        <div class="palette-cand" id="r-palette-cand">Candidate</div>
+        <div class="palette-setname" id="r-palette-setname">Set 1 · Review</div>
+        <div class="palette-legend" id="r-palette-legend"></div>
+        <div class="palette-grid" id="r-palette-grid"></div>
+        <button class="btn btn-outline-gold submit-test-btn" id="retake-set-btn">Retake This Set</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN SCREEN ============ -->
+  <section id="admin-screen" class="hidden">
+    <div class="card" style="padding:24px;">
+      <div class="admin-toolbar">
+        <h2 style="margin:0;font-size:20px;color:var(--navy-deep);">Owner Dashboard — Student Attempts</h2>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline-gold btn-sm" id="export-csv-btn">Export CSV</button>
+          <button class="btn btn-danger btn-sm" id="clear-data-btn">Clear All Data</button>
+          <button class="btn btn-ghost btn-sm" id="admin-back-btn">Back</button>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin:-8px 0 16px;">
+        Note: attempts are stored locally in this browser only (no server/backend). If students take the quiz on their own devices, use Export CSV on each device and merge, or connect a backend/Google Sheet for centralized tracking.
+      </p>
+      <div class="admin-table-wrap" id="admin-table-wrap"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">Pakkirappa's CGL Hub — Education For All</footer>
+</div>
+
+<div id="admin-modal-root"></div>
+
+<script>
+const QUIZ_DATA = {"Set 1": [{"id": 1, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Lucid'?", "options": ["An instrument for accurately recording time", "To lower someone's status or feeling of equality; to belittle, depreciate", "Clear, bright, expressed clearly; easy to understand", "To make weak; to debilitate"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Chronometer', not 'Lucid'.", "Incorrect. This is the meaning of 'Disparage', not 'Lucid'.", "Correct. 'Lucid' means: Clear, bright, expressed clearly; easy to understand.", "Incorrect. This is the meaning of 'Enfeeble', not 'Lucid'."]}, {"id": 2, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Enthrall'?", "options": ["The sequential order in which events occurred", "To make something new again; to restore", "To attract or please somebody very much; to enchant, enrapture", "A system of government or rule by a mother or mothers"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Chronology', not 'Enthrall'.", "Incorrect. This is the meaning of 'Renovate', not 'Enthrall'.", "Correct. 'Enthrall' means: To attract or please somebody very much; to enchant, enrapture.", "Incorrect. This is the meaning of 'Matriarchy', not 'Enthrall'."]}, {"id": 3, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Enliven'?", "options": ["Equality (opposite of disparity)", "To fill something again", "A system of government or rule by a mother or mothers", "To make something more lively or entertaining"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Parity', not 'Enliven'.", "Incorrect. This is the meaning of 'Replenish', not 'Enliven'.", "Incorrect. This is the meaning of 'Matriarchy', not 'Enliven'.", "Correct. 'Enliven' means: To make something more lively or entertaining."]}, {"id": 4, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To have one's heart in one's boots'?", "options": ["To feel deeply discouraged and hopeless", "A situation full of suffering", "To bear the main consequences of something difficult", "A useless or unheeded appeal"], "correctIndex": 0, "explanations": ["Correct. 'To have one's heart in one's boots' means: To feel deeply discouraged and hopeless.", "Incorrect. This is the meaning of 'Bed of thorns', not 'To have one's heart in one's boots'.", "Incorrect. This is the meaning of 'To bear the brunt of', not 'To have one's heart in one's boots'.", "Incorrect. This is the meaning of 'A cry in the wilderness', not 'To have one's heart in one's boots'."]}, {"id": 5, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'On cloud nine'?", "options": ["Feeling extremely happy", "To not hesitate to say something openly and frankly", "To earn enough money for one's food or clothing", "To try every possible means"], "correctIndex": 0, "explanations": ["Correct. 'On cloud nine' means: Feeling extremely happy.", "Incorrect. This is the meaning of 'To make no bones about something', not 'On cloud nine'.", "Incorrect. This is the meaning of 'To keep one's pot boiling', not 'On cloud nine'.", "Incorrect. This is the meaning of 'To leave no stone unturned', not 'On cloud nine'."]}, {"id": 6, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Replenish'?", "options": ["To fill something again", "Lasting for a long time; persistent", "To attract or please somebody very much; to enchant, enrapture", "To join or register as a member"], "correctIndex": 0, "explanations": ["Correct. 'Replenish' means: To fill something again.", "Incorrect. This is the meaning of 'Chronic', not 'Replenish'.", "Incorrect. This is the meaning of 'Enthrall', not 'Replenish'.", "Incorrect. This is the meaning of 'Enroll', not 'Replenish'."]}, {"id": 7, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To take someone for a ride'?", "options": ["To be in a confused or perplexed state", "To meet a person stronger than oneself", "To deceive or cheat someone", "Benefits additional to wages or salary"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To be at one's wits' end', not 'To take someone for a ride'.", "Incorrect. This is the meaning of 'To catch a Tartar', not 'To take someone for a ride'.", "Correct. 'To take someone for a ride' means: To deceive or cheat someone.", "Incorrect. This is the meaning of 'Fringe benefits', not 'To take someone for a ride'."]}, {"id": 8, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Dejected'?", "options": ["Feeling sad, upset, disappointed, dispirited", "To make something clear; to explain", "To join or register as a member", "A written record of historical events"], "correctIndex": 0, "explanations": ["Correct. 'Dejected' means: Feeling sad, upset, disappointed, dispirited.", "Incorrect. This is the meaning of 'Elucidate', not 'Dejected'.", "Incorrect. This is the meaning of 'Enroll', not 'Dejected'.", "Incorrect. This is the meaning of 'Chronicle', not 'Dejected'."]}, {"id": 9, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Chronic'?", "options": ["A wrong or unsuitable name for something", "A false name; a nickname used instead of one's real name", "Brilliant, radiant, shining, lustrous", "Lasting for a long time; persistent"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Misnomer', not 'Chronic'.", "Incorrect. This is the meaning of 'Pseudonym', not 'Chronic'.", "Incorrect. This is the meaning of 'Luminous', not 'Chronic'.", "Correct. 'Chronic' means: Lasting for a long time; persistent."]}, {"id": 10, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To crack down upon'?", "options": ["Unofficial or unauthorized leave", "A situation full of suffering", "To take disciplinary action", "To be very successful, or to begin with fun and excitement"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'French leave', not 'To crack down upon'.", "Incorrect. This is the meaning of 'Bed of thorns', not 'To crack down upon'.", "Correct. 'To crack down upon' means: To take disciplinary action.", "Incorrect. This is the meaning of 'To go off with a bang', not 'To crack down upon'."]}, {"id": 11, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Inject'?", "options": ["To make something happen at the same time (opposite of asynchronous)", "To make something new again; to restore", "A system of government or rule by a father or fathers", "To insert, especially a substance by force"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Synchronise', not 'Inject'.", "Incorrect. This is the meaning of 'Renovate', not 'Inject'.", "Incorrect. This is the meaning of 'Patriarchy', not 'Inject'.", "Correct. 'Inject' means: To insert, especially a substance by force."]}, {"id": 12, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To draw a long bow'?", "options": ["Careful in small matters and wasteful in large matters", "To exaggerate", "To be very successful, or to begin with fun and excitement", "To manipulate the accounts"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Penny wise and pound foolish', not 'To draw a long bow'.", "Correct. 'To draw a long bow' means: To exaggerate.", "Incorrect. This is the meaning of 'To go off with a bang', not 'To draw a long bow'.", "Incorrect. This is the meaning of 'To doctor the accounts', not 'To draw a long bow'."]}, {"id": 13, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Good for nothing'?", "options": ["To not hesitate to say something openly and frankly", "Something that appears to be a curse at first but turns out to be beneficial", "Worthless", "To bear the main consequences of something difficult"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To make no bones about something', not 'Good for nothing'.", "Incorrect. This is the meaning of 'A blessing in disguise', not 'Good for nothing'.", "Correct. 'Good for nothing' means: Worthless.", "Incorrect. This is the meaning of 'To bear the brunt of', not 'Good for nothing'."]}, {"id": 14, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Eject'?", "options": ["To throw forward; to plan or estimate something", "To throw out; to expel forcefully", "Of unknown name; not identified", "Total; to collect and combine"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Project', not 'Eject'.", "Correct. 'Eject' means: To throw out; to expel forcefully.", "Incorrect. This is the meaning of 'Anonymous', not 'Eject'.", "Incorrect. This is the meaning of 'Aggregate', not 'Eject'."]}, {"id": 15, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'A chicken-hearted person'?", "options": ["Someone who is a coward", "In danger; at risk", "To earn enough money for one's food or clothing", "To fail to take advantage of an opportunity"], "correctIndex": 0, "explanations": ["Correct. 'A chicken-hearted person' means: Someone who is a coward.", "Incorrect. This is the meaning of 'At stake', not 'A chicken-hearted person'.", "Incorrect. This is the meaning of 'To keep one's pot boiling', not 'A chicken-hearted person'.", "Incorrect. This is the meaning of 'To let the grass grow under one's feet', not 'A chicken-hearted person'."]}, {"id": 16, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Enfeeble'?", "options": ["Brilliant, radiant, shining, lustrous", "Outstandingly bad; shocking", "To throw forward; to plan or estimate something", "To make weak; to debilitate"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Luminous', not 'Enfeeble'.", "Incorrect. This is the meaning of 'Egregious', not 'Enfeeble'.", "Incorrect. This is the meaning of 'Project', not 'Enfeeble'.", "Correct. 'Enfeeble' means: To make weak; to debilitate."]}, {"id": 17, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Nominal'?", "options": ["To throw forward; to plan or estimate something", "Equality (opposite of disparity)", "To exemplify or demonstrate something clearly", "Existing in name only, not in reality"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Project', not 'Nominal'.", "Incorrect. This is the meaning of 'Parity', not 'Nominal'.", "Incorrect. This is the meaning of 'Illustrate', not 'Nominal'.", "Correct. 'Nominal' means: Existing in name only, not in reality."]}, {"id": 18, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Bad blood'?", "options": ["To be one's guest", "Enmity or hostility between people", "Bravery gained under alcoholic influence", "A situation full of suffering"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To eat one's salt', not 'Bad blood'.", "Correct. 'Bad blood' means: Enmity or hostility between people.", "Incorrect. This is the meaning of 'Dutch courage', not 'Bad blood'.", "Incorrect. This is the meaning of 'Bed of thorns', not 'Bad blood'."]}, {"id": 19, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Bag of bones'?", "options": ["To be ignored or disregarded", "A controlling position", "Extremely thin", "To wish for something impossible"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To fall on deaf ears', not 'Bag of bones'.", "Incorrect. This is the meaning of 'Helm of affairs', not 'Bag of bones'.", "Correct. 'Bag of bones' means: Extremely thin.", "Incorrect. This is the meaning of 'To cry for the moon', not 'Bag of bones'."]}, {"id": 20, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Patriarchy'?", "options": ["To bring back to life or consciousness", "Total; to collect and combine", "A system of government or rule by a father or fathers", "Loving and moving with a crowd; sociable, convivial, outgoing"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Revive', not 'Patriarchy'.", "Incorrect. This is the meaning of 'Aggregate', not 'Patriarchy'.", "Correct. 'Patriarchy' means: A system of government or rule by a father or fathers.", "Incorrect. This is the meaning of 'Gregarious', not 'Patriarchy'."]}, {"id": 21, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'A cry in the wilderness'?", "options": ["A situation full of suffering", "To be in a confused or perplexed state", "A useless or unheeded appeal", "An unofficial court"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Bed of thorns', not 'A cry in the wilderness'.", "Incorrect. This is the meaning of 'To be at one's wits' end', not 'A cry in the wilderness'.", "Correct. 'A cry in the wilderness' means: A useless or unheeded appeal.", "Incorrect. This is the meaning of 'Kangaroo court', not 'A cry in the wilderness'."]}, {"id": 22, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Congregate'?", "options": ["To make someone or something young or energetic again", "Existing in name only, not in reality", "To flock together; to assemble, meet together", "Outstandingly bad; shocking"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Rejuvenate', not 'Congregate'.", "Incorrect. This is the meaning of 'Nominal', not 'Congregate'.", "Correct. 'Congregate' means: To flock together; to assemble, meet together.", "Incorrect. This is the meaning of 'Egregious', not 'Congregate'."]}, {"id": 23, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Enrich'?", "options": ["To make rich or richer", "To throw out; to expel forcefully", "To produce or cause something to happen", "To make something new again; to restore"], "correctIndex": 0, "explanations": ["Correct. 'Enrich' means: To make rich or richer.", "Incorrect. This is the meaning of 'Eject', not 'Enrich'.", "Incorrect. This is the meaning of 'Engender', not 'Enrich'.", "Incorrect. This is the meaning of 'Renovate', not 'Enrich'."]}, {"id": 24, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To go off with a bang'?", "options": ["To take disciplinary action", "Worthless", "To be very successful, or to begin with fun and excitement", "To escape punishment"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To crack down upon', not 'To go off with a bang'.", "Incorrect. This is the meaning of 'Good for nothing', not 'To go off with a bang'.", "Correct. 'To go off with a bang' means: To be very successful, or to begin with fun and excitement.", "Incorrect. This is the meaning of 'To go scot free', not 'To go off with a bang'."]}, {"id": 25, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To be at one's wits' end'?", "options": ["To occur to one's mind", "Action contrary to the rules; treachery", "A useless or unheeded appeal", "To be in a confused or perplexed state"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To cross one's mind', not 'To be at one's wits' end'.", "Incorrect. This is the meaning of 'Foul play', not 'To be at one's wits' end'.", "Incorrect. This is the meaning of 'A cry in the wilderness', not 'To be at one's wits' end'.", "Correct. 'To be at one's wits' end' means: To be in a confused or perplexed state."]}], "Set 2": [{"id": 26, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Parity'?", "options": ["Equality (opposite of disparity)", "To make someone or something young or energetic again", "A state without government; lawlessness, disorder", "A form of government with a single ruler"], "correctIndex": 0, "explanations": ["Correct. 'Parity' means: Equality (opposite of disparity).", "Incorrect. This is the meaning of 'Rejuvenate', not 'Parity'.", "Incorrect. This is the meaning of 'Anarchy', not 'Parity'.", "Incorrect. This is the meaning of 'Monarchy', not 'Parity'."]}, {"id": 27, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Helm of affairs'?", "options": ["A controlling position", "To worsen the matter; to cause additional anger", "To depend or rely on something", "Enmity or hostility between people"], "correctIndex": 0, "explanations": ["Correct. 'Helm of affairs' means: A controlling position.", "Incorrect. This is the meaning of 'To add fuel to the fire', not 'Helm of affairs'.", "Incorrect. This is the meaning of 'To bank upon', not 'Helm of affairs'.", "Incorrect. This is the meaning of 'Bad blood', not 'Helm of affairs'."]}, {"id": 28, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Chronicle'?", "options": ["To separate from others", "To attract or please somebody very much; to enchant, enrapture", "A written record of historical events", "To make something new again; to restore"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Segregate', not 'Chronicle'.", "Incorrect. This is the meaning of 'Enthrall', not 'Chronicle'.", "Correct. 'Chronicle' means: A written record of historical events.", "Incorrect. This is the meaning of 'Renovate', not 'Chronicle'."]}, {"id": 29, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Down to earth'?", "options": ["To end in utter failure", "Enmity or hostility between people", "It is someone's responsibility to take action or make a decision", "Practical, pragmatic"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To end in fiasco', not 'Down to earth'.", "Incorrect. This is the meaning of 'Bad blood', not 'Down to earth'.", "Incorrect. This is the meaning of 'The ball is in someone's court', not 'Down to earth'.", "Correct. 'Down to earth' means: Practical, pragmatic."]}, {"id": 30, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To eat one's salt'?", "options": ["To profit in a dishonest way", "To be ignored or disregarded", "Practical, pragmatic", "To be one's guest"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To feather one's nest', not 'To eat one's salt'.", "Incorrect. This is the meaning of 'To fall on deaf ears', not 'To eat one's salt'.", "Incorrect. This is the meaning of 'Down to earth', not 'To eat one's salt'.", "Correct. 'To eat one's salt' means: To be one's guest."]}, {"id": 31, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Kangaroo court'?", "options": ["An unofficial court", "To listen carefully", "To earn enough money for one's food or clothing", "To be very successful, or to begin with fun and excitement"], "correctIndex": 0, "explanations": ["Correct. 'Kangaroo court' means: An unofficial court.", "Incorrect. This is the meaning of 'To lend an ear', not 'Kangaroo court'.", "Incorrect. This is the meaning of 'To keep one's pot boiling', not 'Kangaroo court'.", "Incorrect. This is the meaning of 'To go off with a bang', not 'Kangaroo court'."]}, {"id": 32, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To fall on deaf ears'?", "options": ["To manipulate the accounts", "Unofficial or unauthorized leave", "To be ignored or disregarded", "Feeling extremely happy"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To doctor the accounts', not 'To fall on deaf ears'.", "Incorrect. This is the meaning of 'French leave', not 'To fall on deaf ears'.", "Correct. 'To fall on deaf ears' means: To be ignored or disregarded.", "Incorrect. This is the meaning of 'On cloud nine', not 'To fall on deaf ears'."]}, {"id": 33, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Lackluster'?", "options": ["To light up; to make bright", "A form of government with a single ruler", "Not interesting; dull", "A system of government or rule by a father or fathers"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Illuminate', not 'Lackluster'.", "Incorrect. This is the meaning of 'Monarchy', not 'Lackluster'.", "Correct. 'Lackluster' means: Not interesting; dull.", "Incorrect. This is the meaning of 'Patriarchy', not 'Lackluster'."]}, {"id": 34, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To feather one's nest'?", "options": ["To deceive or cheat someone", "Enmity or hostility between people", "Something that appears to be a curse at first but turns out to be beneficial", "To profit in a dishonest way"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To take someone for a ride', not 'To feather one's nest'.", "Incorrect. This is the meaning of 'Bad blood', not 'To feather one's nest'.", "Incorrect. This is the meaning of 'A blessing in disguise', not 'To feather one's nest'.", "Correct. 'To feather one's nest' means: To profit in a dishonest way."]}, {"id": 35, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Anarchy'?", "options": ["A state without government; lawlessness, disorder", "Something that is old-fashioned or out of its proper time", "A system of government or rule by a father or fathers", "A system of government or rule by a mother or mothers"], "correctIndex": 0, "explanations": ["Correct. 'Anarchy' means: A state without government; lawlessness, disorder.", "Incorrect. This is the meaning of 'Anachronism', not 'Anarchy'.", "Incorrect. This is the meaning of 'Patriarchy', not 'Anarchy'.", "Incorrect. This is the meaning of 'Matriarchy', not 'Anarchy'."]}, {"id": 36, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To add fuel to the fire'?", "options": ["Benefits additional to wages or salary", "Feeling extremely happy", "To earn enough money for one's food or clothing", "To worsen the matter; to cause additional anger"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Fringe benefits', not 'To add fuel to the fire'.", "Incorrect. This is the meaning of 'On cloud nine', not 'To add fuel to the fire'.", "Incorrect. This is the meaning of 'To keep one's pot boiling', not 'To add fuel to the fire'.", "Correct. 'To add fuel to the fire' means: To worsen the matter; to cause additional anger."]}, {"id": 37, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To come off with flying colours'?", "options": ["To succeed with credit", "To leave someone when they are in difficulties and need help", "Bravery gained under alcoholic influence", "To become a victim of something"], "correctIndex": 0, "explanations": ["Correct. 'To come off with flying colours' means: To succeed with credit.", "Incorrect. This is the meaning of 'To leave someone in the lurch', not 'To come off with flying colours'.", "Incorrect. This is the meaning of 'Dutch courage', not 'To come off with flying colours'.", "Incorrect. This is the meaning of 'To fall prey to', not 'To come off with flying colours'."]}, {"id": 38, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Object'?", "options": ["A wrong or unsuitable name for something", "To throw forward one's opinion in disagreement; to oppose", "To make rich or richer", "To make something happen at the same time (opposite of asynchronous)"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Misnomer', not 'Object'.", "Correct. 'Object' means: To throw forward one's opinion in disagreement; to oppose.", "Incorrect. This is the meaning of 'Enrich', not 'Object'.", "Incorrect. This is the meaning of 'Synchronise', not 'Object'."]}, {"id": 39, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To lend an ear'?", "options": ["To fail to take advantage of an opportunity", "A situation full of suffering", "To listen carefully", "To prevent someone from carrying out their plan"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To let the grass grow under one's feet', not 'To lend an ear'.", "Incorrect. This is the meaning of 'Bed of thorns', not 'To lend an ear'.", "Correct. 'To lend an ear' means: To listen carefully.", "Incorrect. This is the meaning of 'To put a spoke in one's wheel', not 'To lend an ear'."]}, {"id": 40, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Enroll'?", "options": ["To bring back from death", "To join or register as a member", "A written record of historical events", "To throw forward; to plan or estimate something"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Resurrect', not 'Enroll'.", "Correct. 'Enroll' means: To join or register as a member.", "Incorrect. This is the meaning of 'Chronicle', not 'Enroll'.", "Incorrect. This is the meaning of 'Project', not 'Enroll'."]}, {"id": 41, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Engender'?", "options": ["The sequential order in which events occurred", "To give courage or confidence to someone", "To produce or cause something to happen", "Equality (opposite of disparity)"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Chronology', not 'Engender'.", "Incorrect. This is the meaning of 'Encourage', not 'Engender'.", "Correct. 'Engender' means: To produce or cause something to happen.", "Incorrect. This is the meaning of 'Parity', not 'Engender'."]}, {"id": 42, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Project'?", "options": ["To treat someone like a slave", "To throw forward; to plan or estimate something", "Of unknown name; not identified", "To throw forward one's opinion in disagreement; to oppose"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Enslave', not 'Project'.", "Correct. 'Project' means: To throw forward; to plan or estimate something.", "Incorrect. This is the meaning of 'Anonymous', not 'Project'.", "Incorrect. This is the meaning of 'Object', not 'Project'."]}, {"id": 43, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Pellucid'?", "options": ["Feeling sad, upset, disappointed, dispirited", "Crystal clear", "To make rich or richer", "Existing in name only, not in reality"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Dejected', not 'Pellucid'.", "Correct. 'Pellucid' means: Crystal clear.", "Incorrect. This is the meaning of 'Enrich', not 'Pellucid'.", "Incorrect. This is the meaning of 'Nominal', not 'Pellucid'."]}, {"id": 44, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To drive something home'?", "options": ["To impress something deeply on the mind", "To worsen the matter; to cause additional anger", "Someone who is a coward", "Benefits additional to wages or salary"], "correctIndex": 0, "explanations": ["Correct. 'To drive something home' means: To impress something deeply on the mind.", "Incorrect. This is the meaning of 'To add fuel to the fire', not 'To drive something home'.", "Incorrect. This is the meaning of 'A chicken-hearted person', not 'To drive something home'.", "Incorrect. This is the meaning of 'Fringe benefits', not 'To drive something home'."]}, {"id": 45, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Revive'?", "options": ["Crystal clear", "To bring back to life or consciousness", "Of unknown name; not identified", "Clear, bright, expressed clearly; easy to understand"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Pellucid', not 'Revive'.", "Correct. 'Revive' means: To bring back to life or consciousness.", "Incorrect. This is the meaning of 'Anonymous', not 'Revive'.", "Incorrect. This is the meaning of 'Lucid', not 'Revive'."]}, {"id": 46, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To doctor the accounts'?", "options": ["A situation full of suffering", "To occur to one's mind", "To manipulate the accounts", "To leave someone when they are in difficulties and need help"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Bed of thorns', not 'To doctor the accounts'.", "Incorrect. This is the meaning of 'To cross one's mind', not 'To doctor the accounts'.", "Correct. 'To doctor the accounts' means: To manipulate the accounts.", "Incorrect. This is the meaning of 'To leave someone in the lurch', not 'To doctor the accounts'."]}, {"id": 47, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Egregious'?", "options": ["To throw out; to expel forcefully", "To bring back from death", "Rule by only a small group of people", "Outstandingly bad; shocking"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Eject', not 'Egregious'.", "Incorrect. This is the meaning of 'Resurrect', not 'Egregious'.", "Incorrect. This is the meaning of 'Oligarchy', not 'Egregious'.", "Correct. 'Egregious' means: Outstandingly bad; shocking."]}, {"id": 48, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Resurrect'?", "options": ["Not interesting; dull", "To bring back from death", "To make someone or something young or energetic again", "Rule by only a small group of people"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Lackluster', not 'Resurrect'.", "Correct. 'Resurrect' means: To bring back from death.", "Incorrect. This is the meaning of 'Rejuvenate', not 'Resurrect'.", "Incorrect. This is the meaning of 'Oligarchy', not 'Resurrect'."]}, {"id": 49, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To make no bones about something'?", "options": ["A controlling position", "To earn enough money for one's food or clothing", "To not hesitate to say something openly and frankly", "Someone who is a coward"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Helm of affairs', not 'To make no bones about something'.", "Incorrect. This is the meaning of 'To keep one's pot boiling', not 'To make no bones about something'.", "Correct. 'To make no bones about something' means: To not hesitate to say something openly and frankly.", "Incorrect. This is the meaning of 'A chicken-hearted person', not 'To make no bones about something'."]}, {"id": 50, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Luminous'?", "options": ["To throw forward one's opinion in disagreement; to oppose", "A form of government with a single ruler", "To throw forward; to plan or estimate something", "Brilliant, radiant, shining, lustrous"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Object', not 'Luminous'.", "Incorrect. This is the meaning of 'Monarchy', not 'Luminous'.", "Incorrect. This is the meaning of 'Project', not 'Luminous'.", "Correct. 'Luminous' means: Brilliant, radiant, shining, lustrous."]}], "Set 3": [{"id": 51, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To end in fiasco'?", "options": ["To be in a confused or perplexed state", "Benefits additional to wages or salary", "To end in utter failure", "To occur to one's mind"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To be at one's wits' end', not 'To end in fiasco'.", "Incorrect. This is the meaning of 'Fringe benefits', not 'To end in fiasco'.", "Correct. 'To end in fiasco' means: To end in utter failure.", "Incorrect. This is the meaning of 'To cross one's mind', not 'To end in fiasco'."]}, {"id": 52, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Homonym'?", "options": ["A word that has the same spelling or pronunciation as another but a different meaning", "To put someone or something in danger", "A state without government; lawlessness, disorder", "To make something happen at the same time (opposite of asynchronous)"], "correctIndex": 0, "explanations": ["Correct. 'Homonym' means: A word that has the same spelling or pronunciation as another but a different meaning.", "Incorrect. This is the meaning of 'Endanger', not 'Homonym'.", "Incorrect. This is the meaning of 'Anarchy', not 'Homonym'.", "Incorrect. This is the meaning of 'Synchronise', not 'Homonym'."]}, {"id": 53, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Disparage'?", "options": ["Existing in name only, not in reality", "To lower someone's status or feeling of equality; to belittle, depreciate", "To exemplify or demonstrate something clearly", "To make something new again; to restore"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Nominal', not 'Disparage'.", "Correct. 'Disparage' means: To lower someone's status or feeling of equality; to belittle, depreciate.", "Incorrect. This is the meaning of 'Illustrate', not 'Disparage'.", "Incorrect. This is the meaning of 'Renovate', not 'Disparage'."]}, {"id": 54, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'At one's finger tips'?", "options": ["Feeling extremely happy", "Known thoroughly", "Enmity or hostility between people", "To be very successful, or to begin with fun and excitement"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'On cloud nine', not 'At one's finger tips'.", "Correct. 'At one's finger tips' means: Known thoroughly.", "Incorrect. This is the meaning of 'Bad blood', not 'At one's finger tips'.", "Incorrect. This is the meaning of 'To go off with a bang', not 'At one's finger tips'."]}, {"id": 55, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Beggar description'?", "options": ["To guess exactly right", "Beyond description", "To worsen the matter; to cause additional anger", "To be in a confused or perplexed state"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To hit the nail on the head', not 'Beggar description'.", "Correct. 'Beggar description' means: Beyond description.", "Incorrect. This is the meaning of 'To add fuel to the fire', not 'Beggar description'.", "Incorrect. This is the meaning of 'To be at one's wits' end', not 'Beggar description'."]}, {"id": 56, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Bed of roses'?", "options": ["The end being known in advance", "To suit one's expenditure to one's income", "To bear the main consequences of something difficult", "A situation full of joys and pleasures"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'A foregone conclusion', not 'Bed of roses'.", "Incorrect. This is the meaning of 'To cut one's coat according to one's cloth', not 'Bed of roses'.", "Incorrect. This is the meaning of 'To bear the brunt of', not 'Bed of roses'.", "Correct. 'Bed of roses' means: A situation full of joys and pleasures."]}, {"id": 57, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Gregarious'?", "options": ["Loving and moving with a crowd; sociable, convivial, outgoing", "The sequential order in which events occurred", "To throw forward; to plan or estimate something", "To insert, especially a substance by force"], "correctIndex": 0, "explanations": ["Correct. 'Gregarious' means: Loving and moving with a crowd; sociable, convivial, outgoing.", "Incorrect. This is the meaning of 'Chronology', not 'Gregarious'.", "Incorrect. This is the meaning of 'Project', not 'Gregarious'.", "Incorrect. This is the meaning of 'Inject', not 'Gregarious'."]}, {"id": 58, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To hit the nail on the head'?", "options": ["To try every possible means", "To take disciplinary action", "To become a victim of something", "To guess exactly right"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To leave no stone unturned', not 'To hit the nail on the head'.", "Incorrect. This is the meaning of 'To crack down upon', not 'To hit the nail on the head'.", "Incorrect. This is the meaning of 'To fall prey to', not 'To hit the nail on the head'.", "Correct. 'To hit the nail on the head' means: To guess exactly right."]}, {"id": 59, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Bed of thorns'?", "options": ["A situation full of suffering", "To end in utter failure", "To wish for something impossible", "It is someone's responsibility to take action or make a decision"], "correctIndex": 0, "explanations": ["Correct. 'Bed of thorns' means: A situation full of suffering.", "Incorrect. This is the meaning of 'To end in fiasco', not 'Bed of thorns'.", "Incorrect. This is the meaning of 'To cry for the moon', not 'Bed of thorns'.", "Incorrect. This is the meaning of 'The ball is in someone's court', not 'Bed of thorns'."]}, {"id": 60, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Illuminate'?", "options": ["To make something more lively or entertaining", "Total; to collect and combine", "To light up; to make bright", "Clear, bright, expressed clearly; easy to understand"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Enliven', not 'Illuminate'.", "Incorrect. This is the meaning of 'Aggregate', not 'Illuminate'.", "Correct. 'Illuminate' means: To light up; to make bright.", "Incorrect. This is the meaning of 'Lucid', not 'Illuminate'."]}, {"id": 61, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To let the grass grow under one's feet'?", "options": ["To fail to take advantage of an opportunity", "In danger; at risk", "An unofficial court", "To not hesitate to say something openly and frankly"], "correctIndex": 0, "explanations": ["Correct. 'To let the grass grow under one's feet' means: To fail to take advantage of an opportunity.", "Incorrect. This is the meaning of 'At stake', not 'To let the grass grow under one's feet'.", "Incorrect. This is the meaning of 'Kangaroo court', not 'To let the grass grow under one's feet'.", "Incorrect. This is the meaning of 'To make no bones about something', not 'To let the grass grow under one's feet'."]}, {"id": 62, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Chronograph'?", "options": ["The sequential order in which events occurred", "To make something happen at the same time (opposite of asynchronous)", "An instrument for recording time", "To attract or please somebody very much; to enchant, enrapture"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Chronology', not 'Chronograph'.", "Incorrect. This is the meaning of 'Synchronise', not 'Chronograph'.", "Correct. 'Chronograph' means: An instrument for recording time.", "Incorrect. This is the meaning of 'Enthrall', not 'Chronograph'."]}, {"id": 63, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Elucidate'?", "options": ["Clear, bright, expressed clearly; easy to understand", "To make something clear; to explain", "To exemplify or demonstrate something clearly", "Equality (opposite of disparity)"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Lucid', not 'Elucidate'.", "Correct. 'Elucidate' means: To make something clear; to explain.", "Incorrect. This is the meaning of 'Illustrate', not 'Elucidate'.", "Incorrect. This is the meaning of 'Parity', not 'Elucidate'."]}, {"id": 64, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Renovate'?", "options": ["To put someone or something in danger", "To make something new again; to restore", "Existing in name only, not in reality", "To lower someone's status or feeling of equality; to belittle, depreciate"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Endanger', not 'Renovate'.", "Correct. 'Renovate' means: To make something new again; to restore.", "Incorrect. This is the meaning of 'Nominal', not 'Renovate'.", "Incorrect. This is the meaning of 'Disparage', not 'Renovate'."]}, {"id": 65, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To give one a blank cheque'?", "options": ["To meet a person stronger than oneself", "To be very successful, or to begin with fun and excitement", "Feeling extremely happy", "To give someone full freedom to do as they think best"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To catch a Tartar', not 'To give one a blank cheque'.", "Incorrect. This is the meaning of 'To go off with a bang', not 'To give one a blank cheque'.", "Incorrect. This is the meaning of 'On cloud nine', not 'To give one a blank cheque'.", "Correct. 'To give one a blank cheque' means: To give someone full freedom to do as they think best."]}, {"id": 66, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'The ball is in someone's court'?", "options": ["To profit in a dishonest way", "Action contrary to the rules; treachery", "It is someone's responsibility to take action or make a decision", "To be ignored or disregarded"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To feather one's nest', not 'The ball is in someone's court'.", "Incorrect. This is the meaning of 'Foul play', not 'The ball is in someone's court'.", "Correct. 'The ball is in someone's court' means: It is someone's responsibility to take action or make a decision.", "Incorrect. This is the meaning of 'To fall on deaf ears', not 'The ball is in someone's court'."]}, {"id": 67, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Illustrate'?", "options": ["To exemplify or demonstrate something clearly", "A wrong or unsuitable name for something", "To make weak; to debilitate", "To form an opinion without full evidence; a surmise, a guess"], "correctIndex": 0, "explanations": ["Correct. 'Illustrate' means: To exemplify or demonstrate something clearly.", "Incorrect. This is the meaning of 'Misnomer', not 'Illustrate'.", "Incorrect. This is the meaning of 'Enfeeble', not 'Illustrate'.", "Incorrect. This is the meaning of 'Conjecture', not 'Illustrate'."]}, {"id": 68, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Pseudonym'?", "options": ["To make something clear; to explain", "A false name; a nickname used instead of one's real name", "To exemplify or demonstrate something clearly", "A state without government; lawlessness, disorder"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Elucidate', not 'Pseudonym'.", "Correct. 'Pseudonym' means: A false name; a nickname used instead of one's real name.", "Incorrect. This is the meaning of 'Illustrate', not 'Pseudonym'.", "Incorrect. This is the meaning of 'Anarchy', not 'Pseudonym'."]}, {"id": 69, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To keep one's pot boiling'?", "options": ["A controlling position", "To end in utter failure", "Unofficial or unauthorized leave", "To earn enough money for one's food or clothing"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Helm of affairs', not 'To keep one's pot boiling'.", "Incorrect. This is the meaning of 'To end in fiasco', not 'To keep one's pot boiling'.", "Incorrect. This is the meaning of 'French leave', not 'To keep one's pot boiling'.", "Correct. 'To keep one's pot boiling' means: To earn enough money for one's food or clothing."]}, {"id": 70, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Conjecture'?", "options": ["To put someone or something in danger", "To form an opinion without full evidence; a surmise, a guess", "A word that has the same spelling or pronunciation as another but a different meaning", "Crystal clear"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Endanger', not 'Conjecture'.", "Correct. 'Conjecture' means: To form an opinion without full evidence; a surmise, a guess.", "Incorrect. This is the meaning of 'Homonym', not 'Conjecture'.", "Incorrect. This is the meaning of 'Pellucid', not 'Conjecture'."]}, {"id": 71, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To fall prey to'?", "options": ["To wish for something impossible", "To become a victim of something", "To listen carefully", "To take disciplinary action"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To cry for the moon', not 'To fall prey to'.", "Correct. 'To fall prey to' means: To become a victim of something.", "Incorrect. This is the meaning of 'To lend an ear', not 'To fall prey to'.", "Incorrect. This is the meaning of 'To crack down upon', not 'To fall prey to'."]}, {"id": 72, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Blue blood'?", "options": ["To depend or rely on something", "One's family members", "Noble blood; belonging to a noble family", "To guess exactly right"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To bank upon', not 'Blue blood'.", "Incorrect. This is the meaning of 'Flesh and blood', not 'Blue blood'.", "Correct. 'Blue blood' means: Noble blood; belonging to a noble family.", "Incorrect. This is the meaning of 'To hit the nail on the head', not 'Blue blood'."]}, {"id": 73, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To leave no stone unturned'?", "options": ["Worthless", "Bravery gained under alcoholic influence", "Unofficial or unauthorized leave", "To try every possible means"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Good for nothing', not 'To leave no stone unturned'.", "Incorrect. This is the meaning of 'Dutch courage', not 'To leave no stone unturned'.", "Incorrect. This is the meaning of 'French leave', not 'To leave no stone unturned'.", "Correct. 'To leave no stone unturned' means: To try every possible means."]}, {"id": 74, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Aggregate'?", "options": ["To flock together; to assemble, meet together", "Total; to collect and combine", "To light up; to make bright", "To fill something again"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Congregate', not 'Aggregate'.", "Correct. 'Aggregate' means: Total; to collect and combine.", "Incorrect. This is the meaning of 'Illuminate', not 'Aggregate'.", "Incorrect. This is the meaning of 'Replenish', not 'Aggregate'."]}, {"id": 75, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To leave someone in the lurch'?", "options": ["To deceive or cheat someone", "A selfish friend who is only around during good times", "To escape punishment", "To leave someone when they are in difficulties and need help"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To take someone for a ride', not 'To leave someone in the lurch'.", "Incorrect. This is the meaning of 'A fair-weather friend', not 'To leave someone in the lurch'.", "Incorrect. This is the meaning of 'To go scot free', not 'To leave someone in the lurch'.", "Correct. 'To leave someone in the lurch' means: To leave someone when they are in difficulties and need help."]}], "Set 4": [{"id": 76, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Oligarchy'?", "options": ["To make something more lively or entertaining", "Rule by only a small group of people", "Total; to collect and combine", "To form an opinion without full evidence; a surmise, a guess"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Enliven', not 'Oligarchy'.", "Correct. 'Oligarchy' means: Rule by only a small group of people.", "Incorrect. This is the meaning of 'Aggregate', not 'Oligarchy'.", "Incorrect. This is the meaning of 'Conjecture', not 'Oligarchy'."]}, {"id": 77, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Segregate'?", "options": ["To separate from others", "To flock together; to assemble, meet together", "To exemplify or demonstrate something clearly", "To make rich or richer"], "correctIndex": 0, "explanations": ["Correct. 'Segregate' means: To separate from others.", "Incorrect. This is the meaning of 'Congregate', not 'Segregate'.", "Incorrect. This is the meaning of 'Illustrate', not 'Segregate'.", "Incorrect. This is the meaning of 'Enrich', not 'Segregate'."]}, {"id": 78, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Chronology'?", "options": ["A state without government; lawlessness, disorder", "To lower someone's status or feeling of equality; to belittle, depreciate", "Rule by only a small group of people", "The sequential order in which events occurred"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Anarchy', not 'Chronology'.", "Incorrect. This is the meaning of 'Disparage', not 'Chronology'.", "Incorrect. This is the meaning of 'Oligarchy', not 'Chronology'.", "Correct. 'Chronology' means: The sequential order in which events occurred."]}, {"id": 79, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Anachronism'?", "options": ["A state without government; lawlessness, disorder", "Something that is old-fashioned or out of its proper time", "Not interesting; dull", "To bring back to life or consciousness"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Anarchy', not 'Anachronism'.", "Correct. 'Anachronism' means: Something that is old-fashioned or out of its proper time.", "Incorrect. This is the meaning of 'Lackluster', not 'Anachronism'.", "Incorrect. This is the meaning of 'Revive', not 'Anachronism'."]}, {"id": 80, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Misnomer'?", "options": ["An instrument for recording time", "Equality (opposite of disparity)", "A wrong or unsuitable name for something", "A written record of historical events"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Chronograph', not 'Misnomer'.", "Incorrect. This is the meaning of 'Parity', not 'Misnomer'.", "Correct. 'Misnomer' means: A wrong or unsuitable name for something.", "Incorrect. This is the meaning of 'Chronicle', not 'Misnomer'."]}, {"id": 81, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Enslave'?", "options": ["A wrong or unsuitable name for something", "Rule by only a small group of people", "To treat someone like a slave", "A system of government or rule by a mother or mothers"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Misnomer', not 'Enslave'.", "Incorrect. This is the meaning of 'Oligarchy', not 'Enslave'.", "Correct. 'Enslave' means: To treat someone like a slave.", "Incorrect. This is the meaning of 'Matriarchy', not 'Enslave'."]}, {"id": 82, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Rejuvenate'?", "options": ["A form of government with a single ruler", "To make someone or something young or energetic again", "To put someone or something in danger", "To make something more lively or entertaining"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Monarchy', not 'Rejuvenate'.", "Correct. 'Rejuvenate' means: To make someone or something young or energetic again.", "Incorrect. This is the meaning of 'Endanger', not 'Rejuvenate'.", "Incorrect. This is the meaning of 'Enliven', not 'Rejuvenate'."]}, {"id": 83, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Monarchy'?", "options": ["To make rich or richer", "To join or register as a member", "A form of government with a single ruler", "To lower someone's status or feeling of equality; to belittle, depreciate"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'Enrich', not 'Monarchy'.", "Incorrect. This is the meaning of 'Enroll', not 'Monarchy'.", "Correct. 'Monarchy' means: A form of government with a single ruler.", "Incorrect. This is the meaning of 'Disparage', not 'Monarchy'."]}, {"id": 84, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Matriarchy'?", "options": ["A system of government or rule by a mother or mothers", "To separate from others", "An instrument for accurately recording time", "To make someone or something young or energetic again"], "correctIndex": 0, "explanations": ["Correct. 'Matriarchy' means: A system of government or rule by a mother or mothers.", "Incorrect. This is the meaning of 'Segregate', not 'Matriarchy'.", "Incorrect. This is the meaning of 'Chronometer', not 'Matriarchy'.", "Incorrect. This is the meaning of 'Rejuvenate', not 'Matriarchy'."]}, {"id": 85, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'At any cost'?", "options": ["At all costs; under any circumstances", "Action contrary to the rules; treachery", "Unofficial or unauthorized leave", "To exaggerate"], "correctIndex": 0, "explanations": ["Correct. 'At any cost' means: At all costs; under any circumstances.", "Incorrect. This is the meaning of 'Foul play', not 'At any cost'.", "Incorrect. This is the meaning of 'French leave', not 'At any cost'.", "Incorrect. This is the meaning of 'To draw a long bow', not 'At any cost'."]}, {"id": 86, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'At stake'?", "options": ["To succeed with credit", "In danger; at risk", "Enmity or hostility between people", "The end being known in advance"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To come off with flying colours', not 'At stake'.", "Correct. 'At stake' means: In danger; at risk.", "Incorrect. This is the meaning of 'Bad blood', not 'At stake'.", "Incorrect. This is the meaning of 'A foregone conclusion', not 'At stake'."]}, {"id": 87, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To cut one's coat according to one's cloth'?", "options": ["To be in a confused or perplexed state", "To try every possible means", "To suit one's expenditure to one's income", "An unofficial court"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'To be at one's wits' end', not 'To cut one's coat according to one's cloth'.", "Incorrect. This is the meaning of 'To leave no stone unturned', not 'To cut one's coat according to one's cloth'.", "Correct. 'To cut one's coat according to one's cloth' means: To suit one's expenditure to one's income.", "Incorrect. This is the meaning of 'Kangaroo court', not 'To cut one's coat according to one's cloth'."]}, {"id": 88, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Encourage'?", "options": ["To give courage or confidence to someone", "To throw out; to expel forcefully", "To put someone or something in danger", "To treat someone like a slave"], "correctIndex": 0, "explanations": ["Correct. 'Encourage' means: To give courage or confidence to someone.", "Incorrect. This is the meaning of 'Eject', not 'Encourage'.", "Incorrect. This is the meaning of 'Endanger', not 'Encourage'.", "Incorrect. This is the meaning of 'Enslave', not 'Encourage'."]}, {"id": 89, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To go scot free'?", "options": ["Enmity or hostility between people", "At all costs; under any circumstances", "Action contrary to the rules; treachery", "To escape punishment"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Bad blood', not 'To go scot free'.", "Incorrect. This is the meaning of 'At any cost', not 'To go scot free'.", "Incorrect. This is the meaning of 'Foul play', not 'To go scot free'.", "Correct. 'To go scot free' means: To escape punishment."]}, {"id": 90, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Endanger'?", "options": ["Of unknown name; not identified", "To throw forward one's opinion in disagreement; to oppose", "A wrong or unsuitable name for something", "To put someone or something in danger"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'Anonymous', not 'Endanger'.", "Incorrect. This is the meaning of 'Object', not 'Endanger'.", "Incorrect. This is the meaning of 'Misnomer', not 'Endanger'.", "Correct. 'Endanger' means: To put someone or something in danger."]}, {"id": 91, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To bank upon'?", "options": ["To guess exactly right", "To depend or rely on something", "A useless or unheeded appeal", "Practical, pragmatic"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To hit the nail on the head', not 'To bank upon'.", "Correct. 'To bank upon' means: To depend or rely on something.", "Incorrect. This is the meaning of 'A cry in the wilderness', not 'To bank upon'.", "Incorrect. This is the meaning of 'Down to earth', not 'To bank upon'."]}, {"id": 92, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Chronometer'?", "options": ["An instrument for accurately recording time", "To join or register as a member", "Lasting for a long time; persistent", "Feeling sad, upset, disappointed, dispirited"], "correctIndex": 0, "explanations": ["Correct. 'Chronometer' means: An instrument for accurately recording time.", "Incorrect. This is the meaning of 'Enroll', not 'Chronometer'.", "Incorrect. This is the meaning of 'Chronic', not 'Chronometer'.", "Incorrect. This is the meaning of 'Dejected', not 'Chronometer'."]}, {"id": 93, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'Penny wise and pound foolish'?", "options": ["To give someone full freedom to do as they think best", "Careful in small matters and wasteful in large matters", "In danger; at risk", "To be ignored or disregarded"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To give one a blank cheque', not 'Penny wise and pound foolish'.", "Correct. 'Penny wise and pound foolish' means: Careful in small matters and wasteful in large matters.", "Incorrect. This is the meaning of 'At stake', not 'Penny wise and pound foolish'.", "Incorrect. This is the meaning of 'To fall on deaf ears', not 'Penny wise and pound foolish'."]}, {"id": 94, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To catch a Tartar'?", "options": ["To be very successful, or to begin with fun and excitement", "Beyond description", "To try every possible means", "To meet a person stronger than oneself"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To go off with a bang', not 'To catch a Tartar'.", "Incorrect. This is the meaning of 'Beggar description', not 'To catch a Tartar'.", "Incorrect. This is the meaning of 'To leave no stone unturned', not 'To catch a Tartar'.", "Correct. 'To catch a Tartar' means: To meet a person stronger than oneself."]}, {"id": 95, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To bear the brunt of'?", "options": ["To earn enough money for one's food or clothing", "To be very successful, or to begin with fun and excitement", "Feeling extremely happy", "To bear the main consequences of something difficult"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To keep one's pot boiling', not 'To bear the brunt of'.", "Incorrect. This is the meaning of 'To go off with a bang', not 'To bear the brunt of'.", "Incorrect. This is the meaning of 'On cloud nine', not 'To bear the brunt of'.", "Correct. 'To bear the brunt of' means: To bear the main consequences of something difficult."]}, {"id": 96, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'To put a spoke in one's wheel'?", "options": ["To manipulate the accounts", "It is someone's responsibility to take action or make a decision", "To be one's guest", "To prevent someone from carrying out their plan"], "correctIndex": 3, "explanations": ["Incorrect. This is the meaning of 'To doctor the accounts', not 'To put a spoke in one's wheel'.", "Incorrect. This is the meaning of 'The ball is in someone's court', not 'To put a spoke in one's wheel'.", "Incorrect. This is the meaning of 'To eat one's salt', not 'To put a spoke in one's wheel'.", "Correct. 'To put a spoke in one's wheel' means: To prevent someone from carrying out their plan."]}, {"id": 97, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Anonymous'?", "options": ["Of unknown name; not identified", "To join or register as a member", "To exemplify or demonstrate something clearly", "To give courage or confidence to someone"], "correctIndex": 0, "explanations": ["Correct. 'Anonymous' means: Of unknown name; not identified.", "Incorrect. This is the meaning of 'Enroll', not 'Anonymous'.", "Incorrect. This is the meaning of 'Illustrate', not 'Anonymous'.", "Incorrect. This is the meaning of 'Encourage', not 'Anonymous'."]}, {"id": 98, "category": "Root Words (Ject/Jet-, En-, Luc/Lum/Lus-, Re-, Par-, Arch-, Greg-, Chron-, Nym/Nom-)", "examTag": "SSC CGL Tier-1 & Tier-2 — Vocabulary Building (Root Words)", "question": "What is the meaning of 'Synchronise'?", "options": ["To light up; to make bright", "To make something happen at the same time (opposite of asynchronous)", "A wrong or unsuitable name for something", "To treat someone like a slave"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'Illuminate', not 'Synchronise'.", "Correct. 'Synchronise' means: To make something happen at the same time (opposite of asynchronous).", "Incorrect. This is the meaning of 'Misnomer', not 'Synchronise'.", "Incorrect. This is the meaning of 'Enslave', not 'Synchronise'."]}, {"id": 99, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'A foregone conclusion'?", "options": ["To be very successful, or to begin with fun and excitement", "The end being known in advance", "Practical, pragmatic", "To meet a person stronger than oneself"], "correctIndex": 1, "explanations": ["Incorrect. This is the meaning of 'To go off with a bang', not 'A foregone conclusion'.", "Correct. 'A foregone conclusion' means: The end being known in advance.", "Incorrect. This is the meaning of 'Down to earth', not 'A foregone conclusion'.", "Incorrect. This is the meaning of 'To catch a Tartar', not 'A foregone conclusion'."]}, {"id": 100, "category": "Idioms & Phrases", "examTag": "SSC CGL Tier-1 & Tier-2 — Idioms & Phrases", "question": "What is the meaning of 'A blessing in disguise'?", "options": ["In danger; at risk", "To be ignored or disregarded", "Something that appears to be a curse at first but turns out to be beneficial", "To worsen the matter; to cause additional anger"], "correctIndex": 2, "explanations": ["Incorrect. This is the meaning of 'At stake', not 'A blessing in disguise'.", "Incorrect. This is the meaning of 'To fall on deaf ears', not 'A blessing in disguise'.", "Correct. 'A blessing in disguise' means: Something that appears to be a curse at first but turns out to be beneficial.", "Incorrect. This is the meaning of 'To add fuel to the fire', not 'A blessing in disguise'."]}]};
+const ADMIN_PASSWORD = "Kittu@1104";
+const STORAGE_KEY = "cglhub_day6_attempts";
+
+let currentName = "";
+let currentSetKey = null;
+let currentAnswers = {};      // qid -> selected option index
+let markedForReview = new Set(); // qids
+let visited = new Set();      // qids
+let currentIndex = 0;
+let completedSets = {};       // setKey -> {score, total}
+let reviewIndex = 0;
+
+const loginScreen = document.getElementById('login-screen');
+const dashboardScreen = document.getElementById('dashboard-screen');
+const quizScreen = document.getElementById('quiz-screen');
+const resultScreen = document.getElementById('result-screen');
+const adminScreen = document.getElementById('admin-screen');
+
+const LEGEND = [
+  {cls:'not-answered', label:'Not Answered'},
+  {cls:'answered', label:'Answered'},
+  {cls:'', label:'Not Visited', bg:'var(--grey)'},
+  {cls:'marked', label:'Marked for Review'},
+  {cls:'answered-marked', label:'Answered & Marked'},
+];
+
+function renderLegend(targetId, forReview){
+  const el = document.getElementById(targetId);
+  if (forReview){
+    el.innerHTML = `
+      <div class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Correct</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Incorrect</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--grey);"></span>Skipped</div>
+    `;
+  } else {
+    el.innerHTML = `
+      <div class="legend-item"><span class="legend-dot" style="background:var(--grey);"></span>Not Visited</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Not Answered</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Answered</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--purple);"></span>Marked for Review</div>
+      <div class="legend-item"><span class="legend-dot" style="background:var(--purple);position:relative;"></span>Answered &amp; Marked</div>
+    `;
+  }
+}
+
+/* ---------------- LOGIN ---------------- */
+const nameInput = document.getElementById('name-input');
+const startBtn = document.getElementById('start-btn');
+const nameHint = document.getElementById('name-hint');
+
+nameInput.addEventListener('input', () => {
+  const v = nameInput.value.trim();
+  startBtn.disabled = v.length === 0;
+  nameHint.textContent = v.length === 0 ? 'Name is required to generate your hall ticket.' : '\u00A0';
+});
+nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !startBtn.disabled) startBtn.click(); });
+
+startBtn.addEventListener('click', () => {
+  const v = nameInput.value.trim();
+  if (!v) { nameHint.textContent = 'Please enter your name to continue.'; nameInput.focus(); return; }
+  currentName = v;
+  document.getElementById('welcome-text').textContent = `Welcome, ${currentName}`;
+  loginScreen.classList.add('hidden');
+  dashboardScreen.classList.remove('hidden');
+  renderDashboard();
+});
+
+/* ---------------- DASHBOARD ---------------- */
+function renderDashboard(){
+  const grid = document.getElementById('set-grid');
+  grid.innerHTML = '';
+  Object.keys(QUIZ_DATA).forEach((setKey, idx) => {
+    const done = completedSets[setKey];
+    const total = QUIZ_DATA[setKey].length;
+    const card = document.createElement('div');
+    card.className = 'set-card';
+    card.innerHTML = `
+      <div class="set-num">${String(idx+1).padStart(2,'0')}</div>
+      <div class="set-title">${setKey}</div>
+      <div class="set-meta">${total} Questions · Vocabulary &amp; Idioms</div>
+      <div class="set-status ${done ? 'done' : 'not-started'}">${done ? `Completed · ${done.score}/${total}` : 'Not Started'}</div>
+      <button class="btn ${done ? 'btn-outline-gold' : 'btn-primary'}" data-set="${setKey}">${done ? 'Retake Set' : 'Start Set'}</button>
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('button[data-set]').forEach(btn => {
+    btn.addEventListener('click', () => openSet(btn.getAttribute('data-set')));
+  });
+}
+
+document.getElementById('admin-link').addEventListener('click', openAdminModal);
+
+/* ---------------- QUIZ ---------------- */
+function openSet(setKey){
+  currentSetKey = setKey;
+  currentAnswers = {};
+  markedForReview = new Set();
+  visited = new Set();
+  currentIndex = 0;
+  document.getElementById('quiz-title').textContent = setKey;
+  document.getElementById('quiz-cand-name').textContent = `Candidate: ${currentName}`;
+  document.getElementById('palette-cand').textContent = currentName;
+  document.getElementById('palette-setname').textContent = `${setKey} · ${QUIZ_DATA[setKey].length} Questions`;
+  renderLegend('palette-legend', false);
+  dashboardScreen.classList.add('hidden');
+  quizScreen.classList.remove('hidden');
+  renderQuestion();
+  renderPalette();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function getStatus(qid){
+  const answered = currentAnswers.hasOwnProperty(qid);
+  const marked = markedForReview.has(qid);
+  if (marked && answered) return 'answered-marked';
+  if (marked) return 'marked';
+  if (answered) return 'answered';
+  if (visited.has(qid)) return 'not-answered';
+  return 'not-visited';
+}
+
+function renderQuestion(){
+  const questions = QUIZ_DATA[currentSetKey];
+  const q = questions[currentIndex];
+  visited.add(q.id);
+  const letters = ['A','B','C','D'];
+
+  document.getElementById('q-count-badge').textContent = `Question ${currentIndex+1} of ${questions.length}`;
+  document.getElementById('q-examtag').textContent = q.examTag;
+  document.getElementById('q-text').textContent = q.question;
+
+  const optsWrap = document.getElementById('options-container');
+  optsWrap.innerHTML = q.options.map((opt, oi) => `
+    <div class="option ${currentAnswers[q.id]===oi ? 'selected' : ''}" data-oi="${oi}">
+      <div class="bubble">${letters[oi]}</div>
+      <div class="opt-text">${opt}</div>
+    </div>
+  `).join('');
+
+  optsWrap.querySelectorAll('.option').forEach(el => {
+    el.addEventListener('click', () => {
+      const oi = parseInt(el.getAttribute('data-oi'), 10);
+      currentAnswers[q.id] = oi;
+      optsWrap.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      renderPalette();
+    });
+  });
+
+  document.getElementById('explain-box').classList.add('hidden');
+  document.getElementById('prev-btn').disabled = currentIndex === 0;
+  renderPalette();
+}
+
+function renderPalette(){
+  const questions = QUIZ_DATA[currentSetKey];
+  const grid = document.getElementById('palette-grid');
+  grid.innerHTML = questions.map((q, i) => {
+    const status = getStatus(q.id);
+    const cur = i === currentIndex ? 'current' : '';
+    return `<button class="palette-btn ${status} ${cur}" data-idx="${i}">${i+1}</button>`;
+  }).join('');
+  grid.querySelectorAll('.palette-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      currentIndex = parseInt(btn.getAttribute('data-idx'), 10);
+      renderQuestion();
+    });
+  });
+}
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+});
+document.getElementById('save-next-btn').addEventListener('click', () => {
+  const questions = QUIZ_DATA[currentSetKey];
+  if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
+  else { renderPalette(); }
+});
+document.getElementById('clear-btn').addEventListener('click', () => {
+  const q = QUIZ_DATA[currentSetKey][currentIndex];
+  delete currentAnswers[q.id];
+  renderQuestion();
+});
+document.getElementById('mark-btn').addEventListener('click', () => {
+  const questions = QUIZ_DATA[currentSetKey];
+  const q = questions[currentIndex];
+  markedForReview.add(q.id);
+  if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); }
+  else { renderPalette(); }
+});
+
+document.getElementById('submit-test-btn-top').addEventListener('click', confirmSubmit);
+document.getElementById('submit-test-btn-side').addEventListener('click', confirmSubmit);
+
+function confirmSubmit(){
+  const questions = QUIZ_DATA[currentSetKey];
+  const answered = Object.keys(currentAnswers).length;
+  const unanswered = questions.length - answered;
+  const msg = unanswered > 0
+    ? `You have ${unanswered} unanswered question(s). Submit the test now?`
+    : `Submit the test now?`;
+  if (confirm(msg)) submitSet();
+}
+
+/* mobile palette toggle */
+document.getElementById('palette-toggle').addEventListener('click', () => {
+  const card = document.getElementById('palette-card');
+  const open = card.classList.toggle('open');
+  document.getElementById('palette-toggle-icon').textContent = open ? '▴' : '▾';
+});
+document.getElementById('review-palette-toggle').addEventListener('click', () => {
+  const card = document.getElementById('review-palette-card');
+  const open = card.classList.toggle('open');
+  document.getElementById('review-palette-toggle-icon').textContent = open ? '▴' : '▾';
+});
+
+/* ---------------- SUBMIT / RESULT ---------------- */
+function submitSet(){
+  const questions = QUIZ_DATA[currentSetKey];
+  let score = 0, wrong = 0, skipped = 0, marked = markedForReview.size;
+
+  questions.forEach(q => {
+    const sel = currentAnswers.hasOwnProperty(q.id) ? currentAnswers[q.id] : null;
+    if (sel === null) skipped++;
+    else if (sel === q.correctIndex) score++;
+    else wrong++;
+  });
+
+  completedSets[currentSetKey] = {score, total: questions.length};
+  saveAttempt(currentSetKey, score, questions.length);
+
+  quizScreen.classList.add('hidden');
+  resultScreen.classList.remove('hidden');
+
+  document.getElementById('result-title').textContent = `${currentSetKey} — Result`;
+  document.getElementById('result-cand-name').textContent = `Candidate: ${currentName}`;
+  document.getElementById('score-card').innerHTML = `
+    <div class="score-eyebrow">${currentSetKey} · Result</div>
+    <div class="score-big">${score}<span>/${questions.length}</span></div>
+    <div class="score-sub">Great effort, ${currentName}! Use the question palette below to review every question with full explanations.</div>
+    <div class="stat-row">
+      <div class="stat correct"><div class="n">${score}</div><div class="lab">Correct</div></div>
+      <div class="stat wrong"><div class="n">${wrong}</div><div class="lab">Incorrect</div></div>
+      <div class="stat skip"><div class="n">${skipped}</div><div class="lab">Skipped</div></div>
+      <div class="stat marked"><div class="n">${marked}</div><div class="lab">Marked</div></div>
+    </div>
+  `;
+
+  document.getElementById('r-palette-cand').textContent = currentName;
+  document.getElementById('r-palette-setname').textContent = `${currentSetKey} · Review`;
+  renderLegend('r-palette-legend', true);
+
+  reviewIndex = 0;
+  renderReviewQuestion();
+  renderReviewPalette();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderReviewPalette(){
+  const questions = QUIZ_DATA[currentSetKey];
+  const grid = document.getElementById('r-palette-grid');
+  grid.innerHTML = questions.map((q, i) => {
+    const sel = currentAnswers.hasOwnProperty(q.id) ? currentAnswers[q.id] : null;
+    let status;
+    if (sel === null) status = 'skipped';
+    else if (sel === q.correctIndex) status = 'correct';
+    else status = 'incorrect';
+    const cur = i === reviewIndex ? 'current' : '';
+    return `<button class="palette-btn ${status} ${cur}" data-idx="${i}">${i+1}</button>`;
+  }).join('');
+  grid.querySelectorAll('.palette-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      reviewIndex = parseInt(btn.getAttribute('data-idx'), 10);
+      renderReviewQuestion();
+    });
+  });
+}
+
+function renderReviewQuestion(){
+  const questions = QUIZ_DATA[currentSetKey];
+  const q = questions[reviewIndex];
+  const sel = currentAnswers.hasOwnProperty(q.id) ? currentAnswers[q.id] : null;
+  const letters = ['A','B','C','D'];
+
+  document.getElementById('r-count-badge').textContent = `Question ${reviewIndex+1} of ${questions.length}`;
+  document.getElementById('r-examtag').textContent = q.examTag;
+  document.getElementById('r-text').textContent = q.question;
+
+  const optsWrap = document.getElementById('r-options-container');
+  optsWrap.innerHTML = q.options.map((opt, oi) => {
+    let cls = '';
+    if (oi === q.correctIndex) cls = 'correct-answer';
+    else if (oi === sel) cls = 'wrong-answer';
+    return `
+      <div class="option disabled ${cls}">
+        <div class="bubble">${letters[oi]}</div>
+        <div class="opt-text">${opt}</div>
+      </div>
+    `;
+  }).join('');
+
+  const exBox = document.getElementById('r-explain-box');
+  exBox.innerHTML = `<div class="explain-title">Explanation — All Options</div>` +
+    q.options.map((opt, oi) => `<div class="explain-line"><b>${letters[oi]}.</b> ${q.explanations[oi]}</div>`).join('') +
+    `<div class="explain-line" style="margin-top:8px;"><b>Your status:</b> ${sel === null ? 'Skipped' : (sel === q.correctIndex ? 'Correct' : 'Incorrect')}</div>`;
+
+  document.getElementById('r-prev-btn').disabled = reviewIndex === 0;
+  document.getElementById('r-next-btn').disabled = reviewIndex === questions.length - 1;
+  renderReviewPalette();
+}
+
+document.getElementById('r-prev-btn').addEventListener('click', () => { if (reviewIndex > 0) { reviewIndex--; renderReviewQuestion(); } });
+document.getElementById('r-next-btn').addEventListener('click', () => {
+  const questions = QUIZ_DATA[currentSetKey];
+  if (reviewIndex < questions.length - 1) { reviewIndex++; renderReviewQuestion(); }
+});
+
+document.getElementById('result-to-dash-btn').addEventListener('click', () => {
+  resultScreen.classList.add('hidden');
+  dashboardScreen.classList.remove('hidden');
+  renderDashboard();
+  window.scrollTo({top:0, behavior:'instant'});
+});
+document.getElementById('retake-set-btn').addEventListener('click', () => {
+  resultScreen.classList.add('hidden');
+  openSet(currentSetKey);
+});
+
+/* ---------------- ADMIN ---------------- */
+function loadAttempts(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){ return []; }
+}
+function saveAttempt(setKey, score, total){
+  const attempts = loadAttempts();
+  attempts.push({
+    name: currentName,
+    set: setKey,
+    score: score,
+    total: total,
+    date: new Date().toLocaleString()
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(attempts)); } catch(e){}
+}
+
+function openAdminModal(){
+  const root = document.getElementById('admin-modal-root');
+  root.innerHTML = `
+    <div class="admin-modal-backdrop" id="admin-backdrop">
+      <div class="admin-modal">
+        <h3>Owner Login</h3>
+        <p>Enter the admin password to view student attempt records.</p>
+        <label class="field-label" for="admin-pass-input">Password</label>
+        <input type="password" id="admin-pass-input" class="name-input" placeholder="Enter password" autocomplete="off">
+        <div class="field-hint" id="admin-pass-hint">&nbsp;</div>
+        <div style="display:flex;gap:10px;margin-top:14px;">
+          <button class="btn btn-ghost" id="admin-cancel-btn" style="flex:1;">Cancel</button>
+          <button class="btn btn-primary" id="admin-unlock-btn" style="flex:1;">Unlock</button>
+        </div>
+      </div>
+    </div>
+  `;
+  const passInput = document.getElementById('admin-pass-input');
+  passInput.focus();
+  document.getElementById('admin-cancel-btn').addEventListener('click', closeAdminModal);
+  document.getElementById('admin-backdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'admin-backdrop') closeAdminModal();
+  });
+  document.getElementById('admin-unlock-btn').addEventListener('click', tryUnlockAdmin);
+  passInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryUnlockAdmin(); });
+}
+function closeAdminModal(){ document.getElementById('admin-modal-root').innerHTML = ''; }
+function tryUnlockAdmin(){
+  const val = document.getElementById('admin-pass-input').value;
+  if (val === ADMIN_PASSWORD){
+    closeAdminModal();
+    showAdminScreen();
+  } else {
+    document.getElementById('admin-pass-hint').textContent = 'Incorrect password. Please try again.';
+  }
+}
+function showAdminScreen(){
+  dashboardScreen.classList.add('hidden');
+  loginScreen.classList.add('hidden');
+  adminScreen.classList.remove('hidden');
+  renderAdminTable();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+function renderAdminTable(){
+  const attempts = loadAttempts();
+  const wrap = document.getElementById('admin-table-wrap');
+  if (attempts.length === 0){
+    wrap.innerHTML = `<div class="admin-empty">No attempts recorded yet on this browser/device.</div>`;
+    return;
+  }
+  const rows = attempts.map((a, i) => `
+    <tr>
+      <td>${i+1}</td>
+      <td>${escapeHtml(a.name)}</td>
+      <td>${escapeHtml(a.set)}</td>
+      <td>${a.score} / ${a.total}</td>
+      <td>${escapeHtml(a.date)}</td>
+    </tr>
+  `).join('');
+  wrap.innerHTML = `
+    <table class="admin-table">
+      <thead><tr><th>#</th><th>Name</th><th>Set Attempted</th><th>Marks</th><th>Date/Time</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('admin-back-btn').addEventListener('click', () => {
+  adminScreen.classList.add('hidden');
+  if (currentName){ dashboardScreen.classList.remove('hidden'); renderDashboard(); }
+  else { loginScreen.classList.remove('hidden'); }
+});
+document.getElementById('export-csv-btn').addEventListener('click', () => {
+  const attempts = loadAttempts();
+  if (attempts.length === 0){ alert('No data to export yet.'); return; }
+  let csv = 'Name,Set,Score,Total,Date\n';
+  attempts.forEach(a => {
+    csv += `"${(a.name||'').replace(/"/g,'""')}","${a.set}",${a.score},${a.total},"${a.date}"\n`;
+  });
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'cglhub_attempts.csv';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById('clear-data-btn').addEventListener('click', () => {
+  if (confirm('This will permanently delete all locally stored attempt records on this browser. Continue?')){
+    localStorage.removeItem(STORAGE_KEY);
+    renderAdminTable();
+  }
+});
+</script>
+</body>
+</html>
